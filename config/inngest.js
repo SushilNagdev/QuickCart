@@ -46,6 +46,8 @@ export const syncUserDeletion = inngest.createFunction(
     },
     {event: 'clerk/user.deleted'},
     async ({event}) =>{
-        const{id}
+        const{id}= event.data
+        await connectDB()
+        await User.findByIdAndDelete(id)
     }
 )
